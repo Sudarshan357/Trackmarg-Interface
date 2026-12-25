@@ -7,10 +7,10 @@
     "dev": "vite",
     "dev:all": "node scripts/dev-all.mjs",
     "build": "tsc -b && vite build && npm run build:overview",
-    "build:overview": "npm --prefix transport ci --include=dev && npm --prefix transport run build:overview",
+    "build:overview": "npm --prefix landing-page ci --include=dev && npm --prefix landing-page run build:overview",
     "lint": "oxlint",
     "preview": "vite preview",
-    "install:all": "npm install && npm --prefix transport install"
+    "install:all": "npm install && npm --prefix landing-page install"
   },
   "dependencies": {
     "react": "^19.2.8",

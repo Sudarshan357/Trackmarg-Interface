@@ -33,7 +33,7 @@ All commands run from the repo root.
 
 **Tests run against a real Postgres** — the CI workflow (repo-root `.github/workflows/ci.yml`) provisions a `postgres:16` service container and runs `prisma migrate deploy` before `npm test`. Locally you need `DATABASE_URL`/`DIRECT_URL` pointing at a Postgres (matching the Supabase dual-string shape) before tests will pass.
 
-**Repo layout & deployment:** this app lives in `transport/` of the TrackMarg repo (the hub app is at the repo root). CI and Render config are at the repo root: `.github/workflows/ci.yml` runs lint/build/test for both apps, and `render.yaml` deploys this app (service `shivam-transport`, `rootDir: transport`) with `autoDeployTrigger: checksPass`, so Render deploys a push to `main` only after those checks pass.
+**Repo layout & deployment:** this app lives in `landing-page/` of the TrackMarg repo (the hub app is at the repo root). CI and Render config are at the repo root: `.github/workflows/ci.yml` runs lint/build/test for both apps, and `render.yaml` deploys this app (service `shivam-transport`, `rootDir: landing-page`) with `autoDeployTrigger: checksPass`, so Render deploys a push to `main` only after those checks pass.
 
 ## Backend architecture
 

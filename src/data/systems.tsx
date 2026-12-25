@@ -25,7 +25,7 @@ export type SystemDef = {
   externalUrl?: string | ((mode: "onboarding" | "login") => string)
 }
 
-/** Platform overview that "Get Started" opens: built from transport/ into this site at /transport/. */
+/** Platform overview that "Get Started" opens: built from landing-page/ into this site at /transport/. */
 export const TRANSPORT_APP_URL = (import.meta.env.VITE_TRANSPORT_APP_URL || "/transport").replace(/\/+$/, "")
 
 export function resolveExternalUrl(

@@ -1,9 +1,9 @@
 # Render Blueprint for the TrackMarg repo — https://render.com/docs/blueprint-spec
 # Render only reads this file from the repo root. It describes both apps:
 #
-#   shivam-transport  web service  transport/  → transport.trackmarg.in (API + Transport app)
+#   shivam-transport  web service  landing-page/ → transport.trackmarg.in (API + Transport app)
 #   trackmarg-hub     static site  repo root   → trackmarg.in (home page + system chooser, plus the
-#                     platform overview built from transport/ into /transport/ by `npm run build`)
+#                     platform overview built from landing-page/ into /transport/ by `npm run build`)
 #
 # Deploys: autoDeployTrigger "checksPass" — on every push to main, Render waits for the GitHub
 # Actions checks in .github/workflows/ci.yml to pass and then deploys. A push that breaks
@@ -13,7 +13,7 @@ services:
     name: shivam-transport
     runtime: node
     plan: starter
-    rootDir: transport
+    rootDir: landing-page
     branch: main
     autoDeployTrigger: checksPass
     # --include=dev is REQUIRED because NODE_ENV=production (set below) makes npm omit
@@ -22,9 +22,9 @@ services:
     buildCommand: npm ci --include=dev && npx prisma generate && npm run build && npm run build:backend
     # Deliberately does NOT run `prisma migrate deploy`: Supabase's Supavisor pooler doesn't
     # support the advisory lock Prisma's migration engine needs, so it hangs instead of erroring.
-    # Migrations are applied by hand against DIRECT_URL — see transport/prisma/migrations/.
+    # Migrations are applied by hand against DIRECT_URL — see landing-page/prisma/migrations/.
     startCommand: node backend/dist/index.js
-    # Bare GET /health (transport/backend/src/routes/health.routes.ts) — mounted before every
+    # Bare GET /health (landing-page/backend/src/routes/health.routes.ts) — mounted before every
     # other middleware, so it's the fastest, most dependency-free path available.
     healthCheckPath: /health
     envVars:
@@ -59,7 +59,7 @@ services:
     # The transport app has its own service above; its changes shouldn't rebuild the hub.
     buildFilter:
       ignoredPaths:
-        - transport/**
+        - landing-page/**
     # Client-side routes (/get-started, /login, /systems/...) all serve index.html.
     routes:
       - type: rewrite

@@ -1,5 +1,5 @@
 // Runs the whole TrackMarg site locally: the hub (repo root) on :5173 and the Transport
-// app / platform overview (transport/) on :5176. Each app's .env.development points at the
+// app / platform overview (landing-page/) on :5176. Each app's .env.development points at the
 // other on these ports, so keep them fixed. Ctrl+C stops both.
 import { spawn } from "node:child_process"
 import { existsSync } from "node:fs"
@@ -7,9 +7,9 @@ import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 
 const root = fileURLToPath(new URL("..", import.meta.url))
-const transportDir = fileURLToPath(new URL("../transport/", import.meta.url))
+const transportDir = fileURLToPath(new URL("../landing-page/", import.meta.url))
 
-for (const [name, dir] of [["hub", root], ["transport", transportDir]]) {
+for (const [name, dir] of [["hub", root], ["landing-page", transportDir]]) {
   if (!existsSync(join(dir, "node_modules"))) {
     console.error(`[${name}] dependencies missing - run "npm install" in ${dir} first.`)
     process.exit(1)
@@ -18,7 +18,7 @@ for (const [name, dir] of [["hub", root], ["transport", transportDir]]) {
 
 const apps = [
   { name: "hub", cwd: root, port: 5173, color: "\x1b[36m" },
-  { name: "transport", cwd: transportDir, port: 5176, color: "\x1b[33m" },
+  { name: "landing-page", cwd: transportDir, port: 5176, color: "\x1b[33m" },
 ]
 
 const children = apps.map(({ name, cwd, port, color }) => {
