@@ -96,5 +96,9 @@ jobs:
           cache-dependency-path: transport/package-lock.json
       - run: npm ci
       - run: npx prisma generate
-      - run: npx prisma migrate deploy
+      # Build the throwaway test database straight from the current schema. `migrate deploy`
+      # can't replay transport/prisma/migrations from empty: 20260911040000_operator_style_payroll
+      # alters "DriverTransactionCategory" before 20260911090000_unify_driver_transactions creates
+      # it. Production is unaffected (migrations there are applied by hand, see render.yaml).
+      - run: npx prisma db push
       - run: npm test
