@@ -5,11 +5,11 @@ This repo holds the two apps that make up the TrackMarg website.
 | Folder | App | Live at |
 |---|---|---|
 | `/` (repo root) | **Hub**: home page and the "Choose your system" screens (React + Vite + Tailwind) | trackmarg.in |
-| `landing-page/` | **Landing page**: the platform overview (Transport Platform, Excavator Platform, AI Assistant, How It Works). It's built into the hub site by `npm run build`. The folder also holds the full transport app code (React + MUI frontend, Express + Prisma backend), see [`landing-page/CLAUDE.md`](landing-page/CLAUDE.md) | trackmarg.in/transport |
+| `landing-page/` | **Landing page**: the platform overview (Transport Platform, Excavator Platform, AI Assistant, How It Works). It's built into the hub site by `npm run build`. The folder also holds the full transport app code (React + MUI frontend, Express + Prisma backend), see [`landing-page/CLAUDE.md`](landing-page/CLAUDE.md) | trackmarg.in/landing-page |
 
 ## How the site flows
 
-1. Hub home → **Get Started** → platform overview at trackmarg.in/transport
+1. Hub home → **Get Started** → platform overview at trackmarg.in/landing-page
 2. Overview → **Sign In** → hub `/login`; **Launch App** → hub `/get-started`
 3. Chooser → **Transport Management** → transport.trackmarg.in, **Excavator Management** → excavator.trackmarg.in
 4. **Ledger+** and **Ledger Pro** → "Under development" page
@@ -18,7 +18,7 @@ The apps find each other through env settings. Production uses the live domains 
 
 | App | Setting | Production | Local |
 |---|---|---|---|
-| Hub | `VITE_TRANSPORT_APP_URL` (Get Started) | `/transport` (same site) | http://localhost:5176 |
+| Hub | `VITE_TRANSPORT_APP_URL` (Get Started) | `/landing-page` (same site) | http://localhost:5176 |
 | Transport | `VITE_TRACKMARG_URL` (Sign In / Launch App) | https://trackmarg.in | http://localhost:5173 |
 
 ## Run locally

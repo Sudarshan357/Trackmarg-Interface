@@ -3,7 +3,7 @@
 #
 #   shivam-transport  web service  landing-page/ → transport.trackmarg.in (API + Transport app)
 #   trackmarg-hub     static site  repo root   → trackmarg.in (home page + system chooser, plus the
-#                     platform overview built from landing-page/ into /transport/ by `npm run build`)
+#                     platform overview built from landing-page/ into /landing-page/ by `npm run build`)
 #
 # Deploys: autoDeployTrigger "checksPass" — on every push to main, Render waits for the GitHub
 # Actions checks in .github/workflows/ci.yml to pass and then deploys. A push that breaks
