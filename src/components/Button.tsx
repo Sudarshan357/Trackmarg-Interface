@@ -8,6 +8,8 @@ type CommonProps = {
 
 type ButtonProps = CommonProps & {
   to?: string
+  /** full URL of another app (e.g. the Transport overview); rendered as a plain link */
+  href?: string
   onClick?: () => void
   variant?: "primary" | "outline"
   type?: "button" | "submit"
@@ -23,8 +25,16 @@ const variants: Record<NonNullable<ButtonProps["variant"]>, string> = {
     "border border-ink-500 bg-white/5 text-mist-100 backdrop-blur-sm hover:border-brand-500/60 hover:bg-white/10 hover:-translate-y-0.5 active:translate-y-0",
 }
 
-export function Button({ children, className = "", to, onClick, variant = "primary", type = "button" }: ButtonProps) {
+export function Button({ children, className = "", to, href, onClick, variant = "primary", type = "button" }: ButtonProps) {
   const classes = `${base} ${variants[variant]} ${className}`
+
+  if (href) {
+    return (
+      <a href={href} className={classes}>
+        {children}
+      </a>
+    )
+  }
 
   if (to) {
     return (

@@ -1,0 +1,550 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site Analysis — TrackMarg Excavator &amp; Fleet Manager</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F8FAFC',
+        'on-canvas': '#0F213E',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F213E',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#38485D',
+        'border': '#E2E8F0',
+        'charcoal-slate': '#0F213E',
+        'on-charcoal-slate': '#FFFFFF',
+        'muted-slate': '#64748B',
+        'amber': '#F97316',
+        'on-amber': '#0F213E',
+        'amber-hover': '#EA580C',
+        'on-amber-hover': '#000000',
+        'amber-tint': '#FFEEDE',
+        'on-amber-tint': '#472A00',
+        'emerald': '#10B981',
+        'on-emerald': '#002113',
+        'emerald-tint': '#BEFFDB',
+        'on-emerald-tint': '#005236',
+        'error': '#B91A24',
+        'on-error': '#FFFFFF',
+        'error-tint': '#FFEDEB',
+        'on-error-tint': '#930013',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Jost"', 'sans-serif'],
+        'headline': ['"Jost"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'card-lift': '150ms',
+        'sidebar-collapse': '200ms',
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'card-lift': '0ms',
+        'sidebar-collapse': '0ms',
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'card-lift': 'ease-out',
+        'sidebar-collapse': 'cubic-bezier(0.2, 0, 0, 1)',
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Jost:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .shadow-xs { box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.04); }
+  </style>
+</head>
+<body class="bg-canvas text-on-canvas font-body antialiased">
+  <div class="min-h-[1024px] flex bg-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Collapsible Sidebar (Shared Shell) -->
+    <aside id="app-sidebar" class="min-h-[1024px] w-60 bg-surface border-r border-border flex flex-col justify-between shrink-0 transition-[width] duration-sidebar-collapse ease-sidebar-collapse" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-9 h-9 rounded-md bg-charcoal-slate text-amber flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 17h13l2-5h3l2 3v2h-2"></path>
+                <circle cx="7" cy="17" r="2" fill="currentColor"></circle>
+                <circle cx="17" cy="17" r="2" fill="currentColor"></circle>
+                <path d="M2 21h20"></path>
+              </svg>
+            </div>
+            <div class="sidebar-label flex flex-col min-w-0">
+              <span class="font-headline text-title-md text-charcoal-slate font-bold truncate">TRACKMARG</span>
+              <span class="font-body text-label-sm text-muted-slate truncate">Excavator &amp; Fleet Manager</span>
+            </div>
+          </div>
+          <button id="sidebar-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-surface text-muted-slate border border-border hover:bg-surface-subtle hover:text-charcoal-slate transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_left</span>
+          </button>
+        </div>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-muted-slate hover:bg-surface-subtle hover:text-charcoal-slate transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">dashboard</span>
+            <span class="sidebar-label font-label text-label-lg whitespace-nowrap">Dashboard</span>
+          </a>
+          <a href="../site-analysis/SiteAnalysis.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md bg-charcoal-slate text-on-charcoal-slate transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">analytics</span>
+            <span class="sidebar-label font-label text-label-lg whitespace-nowrap">Site Analysis</span>
+          </a>
+          <a href="../my-excavators/MyExcavators.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-muted-slate hover:bg-surface-subtle hover:text-charcoal-slate transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">precision_manufacturing</span>
+            <span class="sidebar-label font-label text-label-lg whitespace-nowrap">My Excavators</span>
+          </a>
+          <a href="../operators/Operators.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-muted-slate hover:bg-surface-subtle hover:text-charcoal-slate transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">engineering</span>
+            <span class="sidebar-label font-label text-label-lg whitespace-nowrap">Operators</span>
+          </a>
+          <a href="../approvals/Approvals.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-muted-slate hover:bg-surface-subtle hover:text-charcoal-slate transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">fact_check</span>
+            <span class="sidebar-label font-label text-label-lg whitespace-nowrap">Approvals Queue</span>
+          </a>
+          <a href="../diesel-checker/DieselChecker.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-muted-slate hover:bg-surface-subtle hover:text-charcoal-slate transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">local_gas_station</span>
+            <span class="sidebar-label font-label text-label-lg whitespace-nowrap">Diesel Checker</span>
+          </a>
+          <a href="../bills/Bills.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-muted-slate hover:bg-surface-subtle hover:text-charcoal-slate transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">receipt_long</span>
+            <span class="sidebar-label font-label text-label-lg whitespace-nowrap">Bills &amp; Invoicing</span>
+          </a>
+          <a href="../customers/Customers.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-muted-slate hover:bg-surface-subtle hover:text-charcoal-slate transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">groups</span>
+            <span class="sidebar-label font-label text-label-lg whitespace-nowrap">Customers</span>
+          </a>
+          <a href="../expenses/Expenses.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md text-muted-slate hover:bg-surface-subtle hover:text-charcoal-slate transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">account_balance_wallet</span>
+            <span class="sidebar-label font-label text-label-lg whitespace-nowrap">Expenses</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-lg border-t border-border">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-9 h-9 rounded-full bg-charcoal-slate text-on-charcoal-slate flex items-center justify-center shrink-0">
+            <span class="font-label text-label-sm">VK</span>
+          </div>
+          <div class="sidebar-label flex flex-col min-w-0">
+            <span class="font-title text-label-lg text-charcoal-slate truncate">Vikram Kulkarni</span>
+            <span class="font-body text-label-sm text-muted-slate truncate">Fleet Operations Lead</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar (Shared Shell) -->
+      <header class="h-16 bg-surface border-b border-border px-gutter-xl flex items-center justify-between gap-gutter-lg shrink-0">
+        <div class="flex items-center gap-gutter-md">
+          <h1 class="font-headline text-headline-md text-charcoal-slate">Site Analysis</h1>
+          <span class="px-2.5 py-0.5 rounded-full bg-surface-subtle border border-border font-label text-label-sm text-on-surface-subtle tabular-nums">FY 2026–27</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-tint text-on-emerald-tint">
+            <span class="w-2 h-2 rounded-full bg-emerald animate-pulse"></span>
+            <span class="font-label text-label-sm tabular-nums">5 Machines Working</span>
+          </span>
+          <button type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface text-muted-slate border border-border hover:bg-surface-subtle hover:text-charcoal-slate transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace Body -->
+      <main class="flex-1 p-gutter-xl max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-xl">
+        <!-- Compact Header + Primary CTA -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-lg">
+          <div class="flex items-baseline gap-gutter-md">
+            <h2 class="font-headline text-headline-lg text-charcoal-slate">Site Analysis</h2>
+            <span class="font-body text-body-sm text-muted-slate tabular-nums">6 sites · 548.5 hrs · ₹14,82,400 revenue</span>
+          </div>
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-amber text-on-amber hover:bg-amber-hover transition-colors duration-state-change ease-state-change shadow-xs">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Create Site</span>
+          </button>
+        </div>
+
+        <!-- Our Machines by Site Live Allocation Strip -->
+        <section aria-label="Our Machines by Site" class="bg-surface border border-border rounded-lg p-gutter-lg shadow-xs flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-charcoal-slate" aria-hidden="true">precision_manufacturing</span>
+              <h3 class="font-headline text-title-md text-charcoal-slate">Our Machines by Site</h3>
+            </div>
+            <span class="font-label text-label-sm text-muted-slate tabular-nums">4 active allocations</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <div class="rounded-md bg-surface-subtle border border-border px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col min-w-0">
+                <span class="font-mono text-mono-sm text-charcoal-slate font-semibold">PC 200 · EX-01</span>
+                <span class="font-body text-body-sm text-on-surface-subtle truncate">Wagholi Quarry Phase II</span>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-tint text-on-emerald-tint shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald animate-pulse"></span>
+                <span class="font-label text-label-sm">Working</span>
+              </span>
+            </div>
+            <div class="rounded-md bg-surface-subtle border border-border px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col min-w-0">
+                <span class="font-mono text-mono-sm text-charcoal-slate font-semibold">PC 210 · EX-02</span>
+                <span class="font-body text-body-sm text-on-surface-subtle truncate">Moshi Industrial Plot 14</span>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-tint text-on-emerald-tint shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald animate-pulse"></span>
+                <span class="font-label text-label-sm">Working</span>
+              </span>
+            </div>
+            <div class="rounded-md bg-surface-subtle border border-border px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col min-w-0">
+                <span class="font-mono text-mono-sm text-charcoal-slate font-semibold">CAT 320D · EX-04</span>
+                <span class="font-body text-body-sm text-on-surface-subtle truncate">Hinjewadi Ring Rd</span>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-tint text-on-emerald-tint shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald animate-pulse"></span>
+                <span class="font-label text-label-sm">Working</span>
+              </span>
+            </div>
+            <div class="rounded-md bg-surface-subtle border border-border px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col min-w-0">
+                <span class="font-mono text-mono-sm text-charcoal-slate font-semibold">PC 200 · EX-05</span>
+                <span class="font-body text-body-sm text-on-surface-subtle truncate">Self Yard — Moshi</span>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-tint text-on-amber-tint shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber animate-pulse"></span>
+                <span class="font-label text-label-sm">Idle</span>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Compact Single-Row Filter Toolbar -->
+        <section aria-label="Site filters" class="bg-surface border border-border rounded-lg px-gutter-md py-gutter-sm shadow-xs flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm flex-1 min-w-[260px]">
+            <div class="relative flex-1 min-w-[220px] max-w-xs">
+              <span class="material-symbols-outlined text-[18px] text-muted-slate absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input type="search" placeholder="Search sites or customers..." aria-label="Search sites or customers" class="w-full pl-9 pr-3 py-1.5 rounded-md bg-canvas border border-border font-body text-body-sm text-charcoal-slate placeholder:text-muted-slate focus:outline-none focus:ring-2 focus:ring-charcoal-slate focus:border-charcoal-slate">
+            </div>
+
+            <select aria-label="Filter by site type" class="py-1.5 pl-3 pr-8 rounded-md bg-surface border border-border font-label text-label-sm text-charcoal-slate focus:outline-none focus:ring-2 focus:ring-charcoal-slate">
+              <option>Type: All</option>
+              <option>Customer Site</option>
+              <option>Self Site</option>
+            </select>
+
+            <select aria-label="Filter by site status" class="py-1.5 pl-3 pr-8 rounded-md bg-surface border border-border font-label text-label-sm text-charcoal-slate focus:outline-none focus:ring-2 focus:ring-charcoal-slate">
+              <option>Status: All</option>
+              <option>Ongoing</option>
+              <option>Partially Completed</option>
+              <option>Completed</option>
+            </select>
+
+            <select aria-label="Filter by machine" class="py-1.5 pl-3 pr-8 rounded-md bg-surface border border-border font-label text-label-sm text-charcoal-slate focus:outline-none focus:ring-2 focus:ring-charcoal-slate">
+              <option>Machine: All</option>
+              <option>PC 200 (EX-01)</option>
+              <option>PC 210 (EX-02)</option>
+              <option>CAT 320D (EX-04)</option>
+            </select>
+          </div>
+
+          <button type="button" class="inline-flex items-center gap-gutter-sm px-3.5 py-1.5 rounded-full bg-surface-subtle border border-border text-on-surface-subtle hover:border-charcoal-slate transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+            <span class="font-label text-label-sm tabular-nums">Dec 1 – Dec 16, 2026</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+          </button>
+        </section>
+
+        <!-- Visual Site Cards Grid -->
+        <section aria-label="Site cards" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Site Card 1: Ongoing Customer Site -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-border rounded-lg p-gutter-xl shadow-xs hover:-translate-y-0.5 transition-transform duration-card-lift ease-card-lift flex flex-col justify-between gap-gutter-lg">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="px-2 py-0.5 rounded-sm bg-surface-subtle text-on-surface-subtle font-label text-label-sm">Customer Site</span>
+                  <span class="font-mono text-mono-sm text-muted-slate">PC 200</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-charcoal-slate">Wagholi Quarry Phase II</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Deshmukh Infra Pvt Ltd</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-tint text-on-emerald-tint shrink-0">
+                <span class="w-2 h-2 rounded-full bg-emerald animate-pulse"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Ongoing</span>
+              </span>
+            </header>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="rounded-md bg-surface-subtle px-gutter-md py-gutter-sm flex flex-col gap-0.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Total Revenue</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-charcoal-slate tabular-nums">₹5,48,200</span>
+              </div>
+              <div class="rounded-md bg-surface-subtle px-gutter-md py-gutter-sm flex flex-col gap-0.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Pending Amount</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-amber-tint tabular-nums">₹1,12,000</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">PC 200 Service</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-emerald-tint tabular-nums">Due in 250 hrs</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-subtle overflow-hidden">
+                <div class="h-full rounded-full bg-emerald w-4/5"></div>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-border flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate tabular-nums">214.5 hrs total</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate tabular-nums">Last: 16 Dec 2026</span>
+            </footer>
+          </article>
+
+          <!-- Site Card 2: Partially Completed Customer Site -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-border rounded-lg p-gutter-xl shadow-xs hover:-translate-y-0.5 transition-transform duration-card-lift ease-card-lift flex flex-col justify-between gap-gutter-lg">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="px-2 py-0.5 rounded-sm bg-surface-subtle text-on-surface-subtle font-label text-label-sm">Customer Site</span>
+                  <span class="font-mono text-mono-sm text-muted-slate">PC 210</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-charcoal-slate">Moshi Industrial Plot 14</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Patil Earthmovers &amp; Co</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-tint text-on-amber-tint shrink-0">
+                <span class="w-2 h-2 rounded-full bg-amber animate-pulse"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Partially Completed</span>
+              </span>
+            </header>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="rounded-md bg-surface-subtle px-gutter-md py-gutter-sm flex flex-col gap-0.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Total Revenue</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-charcoal-slate tabular-nums">₹3,82,400</span>
+              </div>
+              <div class="rounded-md bg-surface-subtle px-gutter-md py-gutter-sm flex flex-col gap-0.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Pending Amount</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-amber-tint tabular-nums">₹84,500</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">PC 210 Service</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-amber-tint tabular-nums">Due in 48 hrs</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-subtle overflow-hidden">
+                <div class="h-full rounded-full bg-amber w-1/4"></div>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-border flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate tabular-nums">162.0 hrs total</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate tabular-nums">Last: 15 Dec 2026</span>
+            </footer>
+          </article>
+
+          <!-- Site Card 3: Self Site -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-border rounded-lg p-gutter-xl shadow-xs hover:-translate-y-0.5 transition-transform duration-card-lift ease-card-lift flex flex-col justify-between gap-gutter-lg">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="px-2 py-0.5 rounded-sm bg-amber-tint text-on-amber-tint font-label text-label-sm">Self Site</span>
+                  <span class="font-mono text-mono-sm text-muted-slate">CAT 320D</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-charcoal-slate">Hinjewadi Ring Rd Cut</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Internal Fleet Yard Project</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-tint text-on-emerald-tint shrink-0">
+                <span class="w-2 h-2 rounded-full bg-emerald animate-pulse"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Ongoing</span>
+              </span>
+            </header>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="rounded-md bg-surface-subtle px-gutter-md py-gutter-sm flex flex-col gap-0.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Total Revenue</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-charcoal-slate tabular-nums">₹4,91,800</span>
+              </div>
+              <div class="rounded-md bg-surface-subtle px-gutter-md py-gutter-sm flex flex-col gap-0.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Pending Amount</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-emerald-tint tabular-nums">₹0</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">CAT 320D Service</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-emerald-tint tabular-nums">Due in 185 hrs</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-subtle overflow-hidden">
+                <div class="h-full rounded-full bg-emerald w-2/3"></div>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-border flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate tabular-nums">172.0 hrs total</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate tabular-nums">Last: 16 Dec 2026</span>
+            </footer>
+          </article>
+        </section>
+
+        <!-- Site Financial Breakdown Table -->
+        <section class="flex flex-col gap-gutter-md">
+          <h3 class="font-headline text-headline-md text-charcoal-slate">Site Billing &amp; Hours Ledger</h3>
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface border border-border rounded-lg overflow-hidden shadow-xs">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-border">
+                <tr>
+                  <th scope="col" class="px-gutter-lg py-gutter-md text-on-surface-subtle">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Site &amp; Customer</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md text-on-surface-subtle">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Type</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md text-on-surface-subtle">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Status</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md text-on-surface-subtle text-right">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Total Work</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md text-on-surface-subtle text-right">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Total Revenue</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md text-on-surface-subtle text-right">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Pending</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md text-on-surface-subtle text-right">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Last Work</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr class="hover:bg-surface-subtle transition-colors">
+                  <td class="px-gutter-lg py-gutter-md">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-charcoal-slate">Chakan MIDC Excavation</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Kalyani Buildcon</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span class="px-2 py-0.5 rounded-sm bg-surface-subtle text-on-surface-subtle font-label text-label-sm">Customer Site</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-subtle text-on-surface-subtle font-label text-label-sm">Completed</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md text-charcoal-slate text-right tabular-nums">
+                    <span data-design-text-token="body-md" class="font-body text-body-md">106.5 hrs</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md text-charcoal-slate text-right tabular-nums">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">₹2,64,600</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md text-on-emerald-tint text-right tabular-nums">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">₹0</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md text-muted-slate text-right tabular-nums">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">11 Dec 2026</span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-subtle transition-colors">
+                  <td class="px-gutter-lg py-gutter-md">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-charcoal-slate">Pune-Solapur Bypass</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Sahyadri Infra</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span class="px-2 py-0.5 rounded-sm bg-surface-subtle text-on-surface-subtle font-label text-label-sm">Customer Site</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-tint text-on-emerald-tint">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald animate-pulse"></span>
+                      <span class="font-label text-label-sm">Ongoing</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md text-charcoal-slate text-right tabular-nums">
+                    <span data-design-text-token="body-md" class="font-body text-body-md">176.0 hrs</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md text-charcoal-slate text-right tabular-nums">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">₹4,73,600</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md text-on-amber-tint text-right tabular-nums">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">₹1,45,000</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md text-muted-slate text-right tabular-nums">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">16 Dec 2026</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('app-sidebar');
+      var toggleBtn = document.getElementById('sidebar-toggle');
+      var labels = document.querySelectorAll('.sidebar-label');
+      var collapsed = false;
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', function () {
+          collapsed = !collapsed;
+          sidebar.classList.toggle('w-60', !collapsed);
+          sidebar.classList.toggle('w-[68px]', collapsed);
+          labels.forEach(function (el) { el.classList.toggle('hidden', collapsed); });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

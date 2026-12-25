@@ -25,6 +25,9 @@ export type SystemDef = {
   externalUrl?: string | ((mode: "onboarding" | "login") => string)
 }
 
+/** Platform overview (Transport app landing) that "Get Started" opens, without a trailing slash. */
+export const TRANSPORT_APP_URL = (import.meta.env.VITE_TRANSPORT_APP_URL || "https://transport.trackmarg.in").replace(/\/+$/, "")
+
 export function resolveExternalUrl(
   system: SystemDef,
   mode: "onboarding" | "login",
@@ -58,7 +61,7 @@ export const systems: SystemDef[] = [
       ring: "group-hover:border-amber-400/50",
       glow: "group-hover:shadow-[0_8px_30px_-4px_rgba(251,191,36,0.35)]",
     },
-    externalUrl: "https://excavator.trackmarg.in",
+    externalUrl: "https://excavator.trackmarg.in/",
   },
   {
     id: "ledger-plus",
@@ -71,7 +74,6 @@ export const systems: SystemDef[] = [
       ring: "group-hover:border-sky-400/50",
       glow: "group-hover:shadow-[0_8px_30px_-4px_rgba(56,189,248,0.35)]",
     },
-    externalUrl: "https://ledger.trackmarg.in",
   },
   {
     id: "ledger-pro",

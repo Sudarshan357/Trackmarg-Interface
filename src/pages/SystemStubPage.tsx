@@ -61,14 +61,12 @@ export default function SystemStubPage() {
         <p className="mt-3 text-base leading-relaxed text-mist-400">{system.description}</p>
 
         <div className="mt-8 w-full rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-md">
-          <p className="text-sm font-medium text-mist-300">
-            {mode === "login"
-              ? `Sign-in for ${system.name} is being connected.`
-              : `Onboarding for ${system.name} is being connected.`}
-          </p>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-500/40 bg-brand-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-400">
+            <span aria-hidden="true">🚧</span> Under development
+          </span>
+          <p className="mt-4 text-sm font-medium text-mist-300">{system.name} is still being built.</p>
           <p className="mt-2 text-sm text-mist-500">
-            This is where the {system.name} {mode === "login" ? "login" : "setup"} experience will live. Check back
-            soon, or explore another system for now.
+            It will be available soon. Meanwhile, you can use Transport Management or Excavator Management.
           </p>
         </div>
 
