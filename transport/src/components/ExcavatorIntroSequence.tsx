@@ -1,3 +1,4 @@
+import { publicUrl } from '../utils/publicUrl';
 import { TrackMargMark } from './brand/TrackMargLogo';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
@@ -191,7 +192,7 @@ export default function ExcavatorIntroSequence({
     <div className="tm-intro-overlay" role="presentation">
       <div className={`tm-intro-backdrop ${docking ? 'fade-out' : ''}`}>
         <div className="tm-intro-bg-wrap">
-          <img src="/images/landing/excavator-site.jpg" alt="" aria-hidden="true" />
+          <img src={publicUrl('/images/landing/excavator-site.jpg')} alt="" aria-hidden="true" />
         </div>
         <div className="tm-intro-vignette" />
         <div className="tm-intro-sweep" />

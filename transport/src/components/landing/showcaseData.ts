@@ -1,3 +1,4 @@
+import { publicUrl } from '../../utils/publicUrl';
 import { ClipboardCheck, Gauge, Receipt, Smartphone, Truck, Wrench } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
@@ -22,7 +23,7 @@ export const SERVICE_ITEMS: ServiceShowcaseItem[] = [
     titleLines: ['ADMIN', 'DASHBOARD'],
     highlights: ['Live ₹ Profit', 'Recharts Revenue Curve', '80% Collection Donut'],
     benefit: 'Spot revenue curves, 80% collection health, and top customer balances in seconds.',
-    screenshot: '/screenshots/dashboard.png',
+    screenshot: publicUrl('/screenshots/dashboard.png'),
     screenshotLabel: 'Admin Dashboard & Revenue Graphs',
     icon: Gauge,
   },
@@ -33,7 +34,7 @@ export const SERVICE_ITEMS: ServiceShowcaseItem[] = [
     titleLines: ['PENDING TRIP', 'APPROVALS'],
     highlights: ['1-Tap Approval', 'Chakan → JNPT Queue', 'Advance Verification'],
     benefit: 'Verify every Chakan → JNPT and quarry dispatch before it enters customer billing.',
-    screenshot: '/screenshots/approvals.png',
+    screenshot: publicUrl('/screenshots/approvals.png'),
     screenshotLabel: 'Pending Trip Approvals Queue',
     icon: ClipboardCheck,
   },
@@ -44,7 +45,7 @@ export const SERVICE_ITEMS: ServiceShowcaseItem[] = [
     titleLines: ['VEHICLES &', 'MACHINERY'],
     highlights: ['Trucks + CAT/JCB Hrs', 'RC & Insurance Alerts', 'Service Odometer Log'],
     benefit: 'Prevent surprise document fines and monitor trip income per truck or CAT/JCB machine.',
-    screenshot: '/screenshots/fleet.png',
+    screenshot: publicUrl('/screenshots/fleet.png'),
     screenshotLabel: 'Vehicles & Machinery Tracker',
     icon: Wrench,
   },
@@ -55,7 +56,7 @@ export const SERVICE_ITEMS: ServiceShowcaseItem[] = [
     titleLines: ['BRANDED GST', 'INVOICING'],
     highlights: ['Company GSTIN Header', 'Auto Itemized Rows', 'UPI QR Instant Pay'],
     benefit: 'Send audit-ready GST tax invoices with instant UPI QR settlement in one click.',
-    screenshot: '/screenshots/invoice.png',
+    screenshot: publicUrl('/screenshots/invoice.png'),
     screenshotLabel: 'Branded GST Invoice Preview',
     icon: Receipt,
   },
@@ -66,7 +67,7 @@ export const SERVICE_ITEMS: ServiceShowcaseItem[] = [
     titleLines: ['DRIVER', 'MOBILE LOG'],
     highlights: ['Offline Sync', '30s Trip Entry', 'Material & Bhatta'],
     benefit: 'Eliminate lost paper trip slips with mobile-first logging and automatic offline sync.',
-    screenshot: '/screenshots/driver-mobile.png',
+    screenshot: publicUrl('/screenshots/driver-mobile.png'),
     screenshotLabel: 'Driver Mobile Submit Trip',
     isPhoneFrame: true,
     icon: Smartphone,
@@ -78,7 +79,7 @@ export const SERVICE_ITEMS: ServiceShowcaseItem[] = [
     titleLines: ['FLEET SITE', 'OPERATIONS'],
     highlights: ['Live Telemetry Sync', 'Quarry + Highway View', 'Zero WhatsApp Chaos'],
     benefit: 'Unite quarry earthmoving and highway transport logs across all active job sites.',
-    screenshot: '/screenshots/operations.png',
+    screenshot: publicUrl('/screenshots/operations.png'),
     screenshotLabel: 'TrackMarg Fleet Operations Visual',
     icon: Truck,
   },

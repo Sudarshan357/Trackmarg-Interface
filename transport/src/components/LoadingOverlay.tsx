@@ -1,9 +1,10 @@
+import { publicUrl } from '../utils/publicUrl';
 import { useEffect, useRef, useState } from 'react';
 import { Backdrop, Box, Typography } from '@mui/material';
 
 // Every "saving..." moment in the app plays this same short clip instead of a bare spinner —
 // one consistent, branded loading animation instead of each screen picking its own.
-const VIDEO_SRC = '/videos/saving-loader.mp4';
+const VIDEO_SRC = publicUrl('/videos/saving-loader.mp4');
 
 // The source file is a longer export than any save in this app ever takes — looping the whole
 // thing would mean sitting through footage that has nothing to do with how long the wait

@@ -10,6 +10,7 @@
     "server": "node backend/server.mjs",
     "start": "npm run build && node backend/supervisor.mjs",
     "build": "tsc -b && vite build",
+    "build:overview": "vite build --base=/transport/ --outDir ../dist/transport --emptyOutDir",
     "lint": "eslint .",
     "preview": "vite preview",
     "mobile:sync": "npm run build && cap sync",

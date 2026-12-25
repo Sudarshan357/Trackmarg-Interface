@@ -1,3 +1,4 @@
+import { publicUrl } from '../../utils/publicUrl';
 import { Fragment } from 'react';
 import { Box, Typography } from '@mui/material';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -27,7 +28,7 @@ const PIPELINE_STEPS: PipelineStep[] = [
     step: '01',
     tag: 'MOBILE LOG',
     title: 'Driver Mobile Entry',
-    screenshot: '/screenshots/driver-mobile.png',
+    screenshot: publicUrl('/screenshots/driver-mobile.png'),
     screenshotLabel: 'Driver Mobile Submit Trip',
     lightboxIndex: 4,
     phoneBezel: true,
@@ -38,7 +39,7 @@ const PIPELINE_STEPS: PipelineStep[] = [
     step: '02',
     tag: 'ADMIN QUEUE',
     title: '1-Tap Admin Approval',
-    screenshot: '/screenshots/approvals.png',
+    screenshot: publicUrl('/screenshots/approvals.png'),
     screenshotLabel: 'Pending Trip Approvals Queue',
     lightboxIndex: 1,
     icon: CheckCircle2,
@@ -48,7 +49,7 @@ const PIPELINE_STEPS: PipelineStep[] = [
     step: '03',
     tag: '₹ BILLING',
     title: 'Auto GST Invoice & Ledger',
-    screenshot: '/screenshots/invoice.png',
+    screenshot: publicUrl('/screenshots/invoice.png'),
     screenshotLabel: 'Branded GST Invoice Preview',
     lightboxIndex: 3,
     icon: IndianRupee,

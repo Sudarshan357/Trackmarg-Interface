@@ -5,11 +5,12 @@ This repo holds the two apps that make up the TrackMarg website.
 | Folder | App | Live at |
 |---|---|---|
 | `/` (repo root) | **Hub**: home page and the "Choose your system" screens (React + Vite + Tailwind) | trackmarg.in |
+| `transport/` → overview | The platform overview page, built from `transport/` into the hub site by `npm run build` | trackmarg.in/transport |
 | `transport/` | **Transport app**: platform overview landing page plus the full transport app (React + MUI frontend, Express + Prisma backend). See [`transport/CLAUDE.md`](transport/CLAUDE.md) | transport.trackmarg.in |
 
 ## How the site flows
 
-1. Hub home → **Get Started** → platform overview (the Transport app's landing page)
+1. Hub home → **Get Started** → platform overview at trackmarg.in/transport
 2. Overview → **Sign In** → hub `/login`; **Launch App** → hub `/get-started`
 3. Chooser → **Transport Management** → transport.trackmarg.in, **Excavator Management** → excavator.trackmarg.in
 4. **Ledger+** and **Ledger Pro** → "Under development" page
@@ -18,7 +19,7 @@ The apps find each other through env settings. Production uses the live domains 
 
 | App | Setting | Production | Local |
 |---|---|---|---|
-| Hub | `VITE_TRANSPORT_APP_URL` (Get Started) | https://transport.trackmarg.in | http://localhost:5176 |
+| Hub | `VITE_TRANSPORT_APP_URL` (Get Started) | `/transport` (same site) | http://localhost:5176 |
 | Transport | `VITE_TRACKMARG_URL` (Sign In / Launch App) | https://trackmarg.in | http://localhost:5173 |
 
 ## Run locally
@@ -35,7 +36,7 @@ Open http://localhost:5173. The transport app's API and database are only needed
 | | Hub (root) | Transport (`cd transport`) |
 |---|---|---|
 | Lint | `npm run lint` | `npm run lint` |
-| Build | `npm run build` | `npm run build && npm run build:backend` |
+| Build | `npm run build` (hub + overview into `dist/`) | `npm run build && npm run build:backend` |
 | Test | — | `npm test` (needs Postgres) |
 
 GitHub Actions runs all of these on every push and pull request (`.github/workflows/ci.yml`).

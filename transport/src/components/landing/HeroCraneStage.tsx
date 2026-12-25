@@ -1,3 +1,4 @@
+import { publicUrl } from '../../utils/publicUrl';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Gauge } from 'lucide-react';
 import { FloatingBadge, NumberTicker } from '../MotionPrimitives';
@@ -59,7 +60,7 @@ export default function HeroCraneStage({
             }}
           >
             <img
-              src="/images/landing/excavator-truck-studio.jpg"
+              src={publicUrl('/images/landing/excavator-truck-studio.jpg')}
               alt="Black hydraulic excavator loading a heavy black tipper truck"
               className="tm-crane-img"
             />

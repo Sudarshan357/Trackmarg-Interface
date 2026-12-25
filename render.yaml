@@ -2,7 +2,8 @@
 # Render only reads this file from the repo root. It describes both apps:
 #
 #   shivam-transport  web service  transport/  → transport.trackmarg.in (API + Transport app)
-#   trackmarg-hub     static site  repo root   → trackmarg.in (home page + system chooser)
+#   trackmarg-hub     static site  repo root   → trackmarg.in (home page + system chooser, plus the
+#                     platform overview built from transport/ into /transport/ by `npm run build`)
 #
 # Deploys: autoDeployTrigger "checksPass" — on every push to main, Render waits for the GitHub
 # Actions checks in .github/workflows/ci.yml to pass and then deploys. A push that breaks
@@ -65,9 +66,6 @@ services:
         source: /*
         destination: /index.html
     envVars:
-      # Where "Get Started" opens the platform overview (the Transport app's landing page).
-      - key: VITE_TRANSPORT_APP_URL
-        value: https://transport.trackmarg.in
       # Formspree endpoint for the "Request Demo" form (optional; unset falls back to mailto).
       - key: VITE_DEMO_FORM_ENDPOINT
         sync: false

@@ -1,3 +1,4 @@
+import { publicUrl } from '../utils/publicUrl';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Moon, Sun } from 'lucide-react';
@@ -39,7 +40,7 @@ const TRANSPORT_MODULES: ModuleCard[] = [
       'Date-range analytics & KPI sparklines',
       'Instant view of trips not yet billed',
     ],
-    image: '/images/landing/app-dashboard.png',
+    image: publicUrl('/images/landing/app-dashboard.png'),
     alt: 'TrackMarg Transport business overview dashboard',
   },
   {
@@ -54,7 +55,7 @@ const TRANSPORT_MODULES: ModuleCard[] = [
       'Snooze or dismiss per document',
       'Trip history per vehicle number',
     ],
-    image: '/images/landing/app-vehicles.png',
+    image: publicUrl('/images/landing/app-vehicles.png'),
     alt: 'TrackMarg Transport vehicles and document reminders',
   },
   {
@@ -69,7 +70,7 @@ const TRANSPORT_MODULES: ModuleCard[] = [
       'Duplicate-safe when a driver resubmits offline',
       'Only admins can approve trips',
     ],
-    image: '/images/landing/app-approvals.png',
+    image: publicUrl('/images/landing/app-approvals.png'),
     alt: 'TrackMarg Transport trip approvals queue',
   },
   {
@@ -84,7 +85,7 @@ const TRANSPORT_MODULES: ModuleCard[] = [
       'Advance payments deducted automatically',
       'Bill history & payment tracking built in',
     ],
-    image: '/images/landing/app-billing.png',
+    image: publicUrl('/images/landing/app-billing.png'),
     alt: 'TrackMarg Transport branded trip bill',
   },
   {
@@ -99,7 +100,7 @@ const TRANSPORT_MODULES: ModuleCard[] = [
       'Drivers join with your business code or QR',
       'Works on Android, iOS and the web',
     ],
-    image: '/images/landing/app-driver.png',
+    image: publicUrl('/images/landing/app-driver.png'),
     alt: 'TrackMarg Transport driver mobile app',
   },
 ];
@@ -117,7 +118,7 @@ const EXCAVATOR_MODULES: ModuleCard[] = [
       'Profit = revenue − expenses, every month',
       'Hours this month vs. last month',
     ],
-    image: '/images/landing/excavator/ex-dashboard.jpg',
+    image: publicUrl('/images/landing/excavator/ex-dashboard.jpg'),
     alt: 'TrackMarg Excavator dashboard with revenue, pending amount and approval alerts',
   },
   {
@@ -132,7 +133,7 @@ const EXCAVATOR_MODULES: ModuleCard[] = [
       'Service-due countdown from the hour meter',
       'Work, job & service history per machine',
     ],
-    image: '/images/landing/excavator/ex-machines.jpg',
+    image: publicUrl('/images/landing/excavator/ex-machines.jpg'),
     alt: 'TrackMarg Excavator machine performance by month',
   },
   {
@@ -147,7 +148,7 @@ const EXCAVATOR_MODULES: ModuleCard[] = [
       'Diesel litres reported with each reading',
       'One tap to approve or send back',
     ],
-    image: '/images/landing/excavator/ex-approvals.jpg',
+    image: publicUrl('/images/landing/excavator/ex-approvals.jpg'),
     alt: 'TrackMarg Excavator pending hour-meter approvals',
   },
   {
@@ -162,7 +163,7 @@ const EXCAVATOR_MODULES: ModuleCard[] = [
       'Machines working at each site',
       'Built-in diesel average checker',
     ],
-    image: '/images/landing/excavator/ex-sites.jpg',
+    image: publicUrl('/images/landing/excavator/ex-sites.jpg'),
     alt: 'TrackMarg Excavator site analysis with rates and revenue',
   },
   {
@@ -177,7 +178,7 @@ const EXCAVATOR_MODULES: ModuleCard[] = [
       'Each work record can only be billed once',
       'Record part-payments against every bill',
     ],
-    image: '/images/landing/excavator/ex-billing.jpg',
+    image: publicUrl('/images/landing/excavator/ex-billing.jpg'),
     alt: 'TrackMarg Excavator GST bill preview',
   },
   {
@@ -192,7 +193,7 @@ const EXCAVATOR_MODULES: ModuleCard[] = [
       'English, हिंदी & मराठी — chosen per operator',
       'Recent readings with approval status',
     ],
-    image: '/images/landing/excavator/ex-operator.jpg',
+    image: publicUrl('/images/landing/excavator/ex-operator.jpg'),
     alt: 'TrackMarg Excavator operator app in English and Marathi',
   },
 ];
@@ -610,7 +611,7 @@ export default function MotionPreview() {
               TRACKMARG
             </div>
             <img
-              src="/images/landing/excavator-truck-studio.jpg"
+              src={publicUrl('/images/landing/excavator-truck-studio.jpg')}
               alt="Matte black hydraulic excavator loading heavy tipper"
             />
             <div className="tm-hero-chips">
@@ -730,7 +731,7 @@ export default function MotionPreview() {
 
           <div className="tm-ai-shot tm-tx-reveal" style={{ transitionDelay: '0.18s' }}>
             <img
-              src="/images/landing/excavator/ex-assistant.jpg"
+              src={publicUrl('/images/landing/excavator/ex-assistant.jpg')}
               alt="TrackMarg AI Assistant answering a billing question and asking to confirm a meter reading before saving"
               loading="lazy"
             />
@@ -770,7 +771,7 @@ export default function MotionPreview() {
             </div>
             <div className="tm-ai-phones tm-tx-reveal" style={{ transitionDelay: '0.12s' }}>
               <img
-                src="/images/landing/excavator/ex-assistant-phones.jpg"
+                src={publicUrl('/images/landing/excavator/ex-assistant-phones.jpg')}
                 alt="TrackMarg AI Assistant on phones — owner asking in Marathi, operator panel in Hindi"
                 loading="lazy"
               />
@@ -819,7 +820,7 @@ export default function MotionPreview() {
           <div className="tm-cta-banner">
             <img
               ref={quarryImgRef}
-              src="/images/landing/excavator-site.jpg"
+              src={publicUrl('/images/landing/excavator-site.jpg')}
               alt="Aerial quarry excavator site"
               loading="lazy"
             />
