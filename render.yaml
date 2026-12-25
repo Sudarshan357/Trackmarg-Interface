@@ -1,0 +1,73 @@
+# Render Blueprint for the TrackMarg repo — https://render.com/docs/blueprint-spec
+# Render only reads this file from the repo root. It describes both apps:
+#
+#   shivam-transport  web service  transport/  → transport.trackmarg.in (API + Transport app)
+#   trackmarg-hub     static site  repo root   → trackmarg.in (home page + system chooser)
+#
+# Deploys: autoDeployTrigger "checksPass" — on every push to main, Render waits for the GitHub
+# Actions checks in .github/workflows/ci.yml to pass and then deploys. A push that breaks
+# lint/build/test is never deployed.
+services:
+  - type: web
+    name: shivam-transport
+    runtime: node
+    plan: starter
+    rootDir: transport
+    branch: main
+    autoDeployTrigger: checksPass
+    # --include=dev is REQUIRED because NODE_ENV=production (set below) makes npm omit
+    # devDependencies by default — and vite, typescript, @vitejs/plugin-react-swc and prisma
+    # all live there while being needed at build time.
+    buildCommand: npm ci --include=dev && npx prisma generate && npm run build && npm run build:backend
+    # Deliberately does NOT run `prisma migrate deploy`: Supabase's Supavisor pooler doesn't
+    # support the advisory lock Prisma's migration engine needs, so it hangs instead of erroring.
+    # Migrations are applied by hand against DIRECT_URL — see transport/prisma/migrations/.
+    startCommand: node backend/dist/index.js
+    # Bare GET /health (transport/backend/src/routes/health.routes.ts) — mounted before every
+    # other middleware, so it's the fastest, most dependency-free path available.
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      # Supabase, not a Render database: set these by hand in the Render dashboard.
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      # SendGrid's HTTPS API, not SMTP — Render blocks outbound SMTP on the free tier.
+      - key: SENDGRID_API_KEY
+        sync: false
+      - key: SENDER_EMAIL
+        sync: false
+      # Master password for the cross-tenant /support console. Unset disables it entirely.
+      - key: SUPPORT_ACCESS_PASSWORD
+        sync: false
+      # Where the landing page's Sign In / Launch App send people to pick a system.
+      - key: VITE_TRACKMARG_URL
+        value: https://trackmarg.in
+
+  - type: web
+    name: trackmarg-hub
+    runtime: static
+    branch: main
+    autoDeployTrigger: checksPass
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    # The transport app has its own service above; its changes shouldn't rebuild the hub.
+    buildFilter:
+      ignoredPaths:
+        - transport/**
+    # Client-side routes (/get-started, /login, /systems/...) all serve index.html.
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      # Where "Get Started" opens the platform overview (the Transport app's landing page).
+      - key: VITE_TRANSPORT_APP_URL
+        value: https://transport.trackmarg.in
+      # Formspree endpoint for the "Request Demo" form (optional; unset falls back to mailto).
+      - key: VITE_DEMO_FORM_ENDPOINT
+        sync: false

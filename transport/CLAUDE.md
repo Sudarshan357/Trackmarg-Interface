@@ -31,16 +31,16 @@ All commands run from the repo root.
 **Mobile app sync:**
 - `npm run mobile:sync` — `npm run build && cap sync`; then open `android/` in Android Studio or `ios/` in Xcode
 
-**Tests run against a real Postgres** — the CI workflow (`.github/workflows/ci.yml`) provisions a `postgres:16` service container and runs `prisma migrate deploy` before `npm test`. Locally you need `DATABASE_URL`/`DIRECT_URL` pointing at a Postgres (matching the Supabase dual-string shape) before tests will pass.
+**Tests run against a real Postgres** — the CI workflow (repo-root `.github/workflows/ci.yml`) provisions a `postgres:16` service container and runs `prisma migrate deploy` before `npm test`. Locally you need `DATABASE_URL`/`DIRECT_URL` pointing at a Postgres (matching the Supabase dual-string shape) before tests will pass.
 
-**Deployment:** `.github/workflows/ci.yml` runs lint/build/test in parallel; on `main`/`master` pushes, if all three pass, it POSTs to the Render Deploy Hook URL (configured as `RENDER_DEPLOY_HOOK_URL` in GitHub secrets). `render.yaml` has `autoDeploy: false` so a broken build can never reach Render without going through CI first.
+**Repo layout & deployment:** this app lives in `transport/` of the TrackMarg repo (the hub app is at the repo root). CI and Render config are at the repo root: `.github/workflows/ci.yml` runs lint/build/test for both apps, and `render.yaml` deploys this app (service `shivam-transport`, `rootDir: transport`) with `autoDeployTrigger: checksPass`, so Render deploys a push to `main` only after those checks pass.
 
 ## Backend architecture
 
 The repo has **two parallel backends** sharing the same API surface:
 
 1. **`backend/server.mjs`** — legacy single-file Node HTTP server with a JSON-file DB (`backend/data/db.json`). No external deps; what `npm run server` and `npm run start` run. The supervisor (`backend/supervisor.mjs`) wraps it for auto-restart.
-2. **`backend/src/`** — newer rewrite: Express 5 + Prisma 7 + Postgres (Supabase), structured as routes → repositories → Prisma. What `npm run server:v2` runs (this is what Render actually deploys — see `render.yaml` `startCommand`).
+2. **`backend/src/`** — newer rewrite: Express 5 + Prisma 7 + Postgres (Supabase), structured as routes → repositories → Prisma. What `npm run server:v2` runs (this is what Render actually deploys — see repo-root `render.yaml` `startCommand`).
 
 Both backends intentionally expose the same `/api/*` routes, same response shapes, and same Bearer-token auth — the frontend doesn't know which it's talking to. When working on an API endpoint, check whether the change needs to be applied to BOTH files or only to `backend/src/` (the legacy file is frozen and only kept for local-fallback).
 
@@ -62,7 +62,7 @@ Both backends intentionally expose the same `/api/*` routes, same response shape
 - `db/prisma.ts` — the ONLY place `PrismaClient` is constructed. Uses `@prisma/adapter-pg` (Prisma 7 driver adapter), pointed at `DATABASE_URL` (the POOLED Supabase string, port 6543) with `max: 10, connectionTimeoutMillis: 10_000`. Exports `DbClient` type so every repo function can accept either the singleton or a transaction client (`prisma.$transaction((tx) => ...)`)
 - `db/repositories/*.repository.ts` — one per entity (users, groups, customers, trips, bills, vehicles, auditLogs, sessions, branding, restore, tripEditRequests). All repo functions take `client: DbClient = prisma` and use `where: { id, groupId }` lookups so one tenant can never touch another's rows
 - `prisma/schema.prisma` — `provider = "postgresql"`, no URL in the schema (Prisma 7 moved it to `prisma.config.ts`). `Group` is the tenant boundary; every other entity has `groupId` and `@@index([groupId])`. `Customer` has `@@unique([groupId, name])` (case-sensitive at the DB level — case-insensitive matching is in the repository) which `customers.repository.ts:findOrCreate` relies on via the catch-and-refetch pattern for the race
-- `prisma/migrations/` — applied by hand against `DIRECT_URL` (Supabase's pooler can't handle `prisma migrate deploy`'s advisory locks — see the comment in `render.yaml` and `prisma/schema.prisma`). `render.yaml`'s `buildCommand` deliberately does NOT run migrations
+- `prisma/migrations/` — applied by hand against `DIRECT_URL` (Supabase's pooler can't handle `prisma migrate deploy`'s advisory locks — see the comment in repo-root `render.yaml` and `prisma/schema.prisma`). repo-root `render.yaml`'s `buildCommand` deliberately does NOT run migrations
 
 **Dual Postgres URL pattern (Supabase):** `DATABASE_URL` (port 6543, `?pgbouncer=true`) for runtime queries through the pooler; `DIRECT_URL` (port 5432) for migrations. Both point at the same database. CI uses identical URLs since there's no pooler. See `prisma.config.ts` and the comments in `.env.example`.
 

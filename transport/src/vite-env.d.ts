@@ -1,10 +1,9 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
-  /// Where "Exit to TrackMarg" in the header goes. Unset falls back to https://trackmarg.in.
+  /// TrackMarg hub (repo root): "Exit to TrackMarg" in the header, and where the landing page's
+  /// Sign In / Launch App go to pick a system. Unset falls back to https://trackmarg.in.
   readonly VITE_TRACKMARG_URL?: string;
-  /// Optional URL for an external TrackMarg Excavator Manager portal.
-  readonly VITE_EXCAVATOR_URL?: string;
 }
 
 interface ImportMeta {

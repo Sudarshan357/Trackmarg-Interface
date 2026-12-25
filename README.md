@@ -1,52 +1,57 @@
 # TrackMarg
 
-This repo holds two apps that make up the TrackMarg site:
+This repo holds the two apps that make up the TrackMarg website.
 
-| Folder | App | Live at | Local dev |
+| Folder | App | Live at |
+|---|---|---|
+| `/` (repo root) | **Hub**: home page and the "Choose your system" screens (React + Vite + Tailwind) | trackmarg.in |
+| `transport/` | **Transport app**: platform overview landing page plus the full transport app (React + MUI frontend, Express + Prisma backend). See [`transport/CLAUDE.md`](transport/CLAUDE.md) | transport.trackmarg.in |
+
+## How the site flows
+
+1. Hub home → **Get Started** → platform overview (the Transport app's landing page)
+2. Overview → **Sign In** → hub `/login`; **Launch App** → hub `/get-started`
+3. Chooser → **Transport Management** → transport.trackmarg.in, **Excavator Management** → excavator.trackmarg.in
+4. **Ledger+** and **Ledger Pro** → "Under development" page
+
+The apps find each other through env settings. Production uses the live domains (set in `render.yaml`); local dev uses the committed `.env.development` files:
+
+| App | Setting | Production | Local |
 |---|---|---|---|
-| `/` (root) | TrackMarg hub: home page and the "Choose your system" screens | trackmarg.in | `npm install && npx vite --port 5173` |
-| `transport/` | TrackMarg Transport: platform overview landing + the transport app itself (its own frontend, backend and Prisma schema; see `transport/CLAUDE.md`) | transport.trackmarg.in | `cd transport && npm install && npx vite --port 5176` |
+| Hub | `VITE_TRANSPORT_APP_URL` (Get Started) | https://transport.trackmarg.in | http://localhost:5176 |
+| Transport | `VITE_TRACKMARG_URL` (Sign In / Launch App) | https://trackmarg.in | http://localhost:5173 |
 
-**Flow:** hub home → **Get Started** → platform overview (`transport/` landing) → **Sign In** / **Launch App** → hub chooser (`/login`, `/get-started`) → Transport / Excavator open their live sites; Ledger+ and Ledger Pro show an "Under development" page.
+## Run locally
 
-The two apps find each other through env settings (defaults are the live domains):
-
-- hub: `VITE_TRANSPORT_APP_URL` — where Get Started goes (local: `http://localhost:5176`)
-- transport: `VITE_TRACKMARG_URL` — where Sign In / Launch App go (local: `http://localhost:5173`)
-
-For local work put those in a `.env.development.local` in each app (git ignores it).
-
----
-
-# React + TypeScript + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm run install:all   # installs the hub and transport/ dependencies
+npm run dev:all       # hub on http://localhost:5173, overview on http://localhost:5176
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Open http://localhost:5173. The transport app's API and database are only needed to log in. Their setup is in `transport/.env.example` and `transport/CLAUDE.md`.
+
+## Checks
+
+| | Hub (root) | Transport (`cd transport`) |
+|---|---|---|
+| Lint | `npm run lint` | `npm run lint` |
+| Build | `npm run build` | `npm run build && npm run build:backend` |
+| Test | — | `npm test` (needs Postgres) |
+
+GitHub Actions runs all of these on every push and pull request (`.github/workflows/ci.yml`).
+
+## Deployment (Render)
+
+`render.yaml` at the repo root is a Render Blueprint that defines both apps:
+
+- **`shivam-transport`**: web service built from `transport/`
+- **`trackmarg-hub`**: static site built from the repo root
+
+Both use `autoDeployTrigger: checksPass`. A push to `main` deploys automatically once the CI checks pass, and a failing push is never deployed.
+
+**One-time setup in Render:**
+
+- **New setup:** New → Blueprint → pick this repo. Render creates both services. Then fill in the secret env vars marked `sync: false` (DATABASE_URL, DIRECT_URL, SENDGRID_API_KEY, SENDER_EMAIL, SUPPORT_ACCESS_PASSWORD).
+- **Existing `shivam-transport` service:** in its Settings, point the repository at this repo, set **Root Directory** to `transport`, and set **Auto-Deploy** to "After CI checks pass". Its env vars stay as they are.
+
+`.github/workflows/keep-alive.yml` pings the transport API every 5 minutes so the Render service doesn't go to sleep.
